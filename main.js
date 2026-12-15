@@ -62,19 +62,20 @@ document.querySelectorAll(".row__img img").forEach((img) => {
   });
 })();
 
-// ===== SOLD OUT sticker over "13.12" in the hero =====
+// ===== SOLD OUT stickers over dates in the hero (one .sold[data-date] per date) =====
 (function () {
-  const tag = document.querySelector(".sold");
-  if (!tag) return;
-  const hero = tag.parentElement;
-  function place() {
+  const tags = document.querySelectorAll(".sold");
+  if (!tags.length) return;
+  const hero = tags[0].parentElement;
+  function placeOne(tag) {
+    const date = tag.dataset.date || "13.12";
     const w = document.createTreeWalker(hero, NodeFilter.SHOW_TEXT);
     let n;
     while ((n = w.nextNode())) {
       if (n.parentElement.closest(".sold, .ln-f")) continue;
-      const i = n.textContent.indexOf("13.12");
+      const i = n.textContent.indexOf(date);
       if (i < 0) continue;
-      const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + 5);
+      const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + date.length);
       const b = r.getBoundingClientRect(), h = hero.getBoundingClientRect();
       // sizes from Figma (desktop, date line 90px): 183×24, Anton 20/24, padding 0 12, rotated 12.14°
       const k = parseFloat(getComputedStyle(n.parentElement).fontSize) / 90;
@@ -89,6 +90,7 @@ document.querySelectorAll(".row__img img").forEach((img) => {
       return;
     }
   }
+  const place = () => tags.forEach(placeOne);
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(place));
   let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(place, 100); });
 })();
