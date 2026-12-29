@@ -33,7 +33,7 @@ const EN = {
   cr_director: "director, producer, plays maureen", cr_assistant: "assistant director, dramaturg", cr_vocal: "vocal coach",
   cr_choreo: "choreography coach", cr_art: "creative producer, designer, set designer", cr_marketing: "head of&nbsp;marketing",
   cr_producer: "producer", cr_lineprod: "line producer", cr_sethead: "head of set design", cr_setass: "set design assistant", cr_prhead: "head of pr &amp; smm", cr_smmass: "smm assistant", cr_copy: "copywriter", cr_set: "set designer", cr_smm: "smm manager", cr_tango: "tango coach",
-  cr_soundeng: "sound engineer", cr_sounddes: "sound designer", cr_soundass: "sound assistant", cr_sfx: "sfx designer", cr_costume: "costume designer", cr_costumeass: "assistant costume designer", cr_makeup: "makeup artist",
+  cr_soundeng: "sound engineer", cr_sounddes: "sound designer", cr_soundass: "sound assistant", cr_sfx: "sound effects designer", cr_costume: "costume designer", cr_costumeass: "assistant costume designer", cr_makeup: "makeup artist",
   cr_lightdes: "lighting designer", cr_spot: "followspot operator", cr_lightcrew: "lighting crew", cr_lightdir: "lighting direction &amp; creative production",
   nav_rent: "RENT",
   nav_about: "what is&nbsp;rent",
